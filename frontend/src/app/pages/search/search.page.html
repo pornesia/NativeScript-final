@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Buscar Libros</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-searchbar
+    placeholder="Buscar por título..."
+    [value]="searchTerm"
+    (ionInput)="onSearchChange($event)"
+    debounce="500">
+  </ion-searchbar>
+
+  <ion-list>
+    <ion-item *ngFor="let book of books">
+      <ion-label>
+        <h2>{{ book.title }}</h2>
+        <p>{{ book.author }}</p>
+        <p>{{ book.genre }}</p>
+      </ion-label>
+      
+      <ion-button fill="clear" (click)="addToFavorites(book)">
+        <ion-icon name="heart-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-item *ngIf="loading">
+    <ion-spinner slot="start"></ion-spinner>
+    <ion-label>Buscando...</ion-label>
+  </ion-item>
+
+  <ion-item *ngIf="books.length === 0 && !loading">
+    <ion-label class="ion-text-center">
+      No se encontraron libros
+    </ion-label>
+  </ion-item>
+</ion-content>

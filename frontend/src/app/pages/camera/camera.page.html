@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Cámara y Compartir</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>📷 Cámara</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- Requisito 5: Botón para tomar foto -->
+      <ion-button expand="block" (click)="takePicture()" color="primary">
+        <ion-icon name="camera" slot="start"></ion-icon>
+        Tomar Foto
+      </ion-button>
+
+      <!-- Vista previa de imagen -->
+      <div *ngIf="capturedImage" class="image-preview ion-margin-top">
+        <img [src]="capturedImage" alt="Foto tomada" style="max-width: 100%; border-radius: 8px;">
+        <ion-button expand="block" color="medium" (click)="clearImage()" size="small" class="ion-margin-top">
+          <ion-icon name="trash" slot="start"></ion-icon>
+          Eliminar Foto
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>📤 Compartir</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- Requisito 3: Compartir texto -->
+      <ion-button expand="block" color="secondary" (click)="shareText()" class="ion-margin-bottom">
+        <ion-icon name="share-social" slot="start"></ion-icon>
+        Compartir Texto
+      </ion-button>
+
+      <!-- Requisitos 4 y 6: Compartir imagen -->
+      <ion-button expand="block" color="tertiary" (click)="shareImage()" [disabled]="!capturedImage">
+        <ion-icon name="image" slot="start"></ion-icon>
+        Compartir Foto
+      </ion-button>
+      
+      <ion-text color="medium" *ngIf="!capturedImage">
+        <p class="ion-text-center">Toma una foto primero para compartirla</p>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

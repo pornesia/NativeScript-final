@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Favoritos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let book of favorites$ | async">
+      <ion-label>
+        <h2>{{ book.title }}</h2>
+        <p>{{ book.author }}</p>
+        <p>{{ book.genre }}</p>
+      </ion-label>
+      
+      <ion-button 
+        fill="clear" 
+        (click)="markAsRead(book.id)"
+        [color]="(readBooks$ | async)?.includes(book.id) ? 'success' : 'primary'">
+        <ion-icon 
+          [name]="(readBooks$ | async)?.includes(book.id) ? 'checkmark-circle' : 'play-circle'">
+        </ion-icon>
+        {{ (readBooks$ | async)?.includes(book.id) ? 'Leído' : 'Leer ahora' }}
+      </ion-button>
+      
+      <ion-button fill="clear" color="danger" (click)="removeFromFavorites(book.id)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-item *ngIf="(favorites$ | async)?.length === 0">
+    <ion-label class="ion-text-center">
+      No tienes libros favoritos
+    </ion-label>
+  </ion-item>
+</ion-content>
